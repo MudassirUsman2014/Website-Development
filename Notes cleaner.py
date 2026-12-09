@@ -1,4 +1,4 @@
-# PART 1: Preview a set number of characters
+ #PART 1: Preview a set number of characters
 n = int(input("How many characters to preview? "))
 file = open("class-notes.txt", "r")
 print(file.read(n))
