@@ -1,16 +1,17 @@
+from email.mime import image
 from tkinter import *
 from tkinter import messagebox
 from PIL import Image, ImageTk, ImageDraw
 
 
-def load_album_image(filename="photo.jpg", size=(300, 200)):
+def load_album_image(filename="image.png", size=(300, 200)):
     try:
         img = Image.open(filename)
     except FileNotFoundError:
-        # Fallback placeholder image if photo.jpg isn't in the folder yet
+        # Fallback placeholder image if image.png isn't in the folder yet
         img = Image.new("RGB", size, color=(210, 195, 240))
         draw = ImageDraw.Draw(img)
-        draw.text((65, 90), "photo.jpg not found", fill=(60, 20, 100))
+        draw.text((65, 90), "Image not found", fill=(60, 20, 100))
 
     img = img.resize(size, Image.Resampling.LANCZOS)
     return ImageTk.PhotoImage(img)
@@ -39,7 +40,7 @@ def open_photo_details():
     info_text = (
         "Photo Name: My Favourite Memory\n"
         "Category: Personal Album\n"
-        "File: photo.jpg\n"
+        "File: image.png\n"
         "Description: A special moment saved in my album."
     )
     details_label = Label(
@@ -84,7 +85,7 @@ title_label = Label(
 title_label.pack(pady=16)
 
 # Image Display (keep a reference to photo so Tkinter doesn't garbage-collect it)
-photo = load_album_image("photo.jpg", size=(300, 200))
+photo = load_album_image("image.png", size=(300, 200))
 image_label = Label(window, image=photo, bg="lavender", bd=2, relief="groove")
 image_label.pack(pady=10)
 
@@ -114,3 +115,4 @@ details_button = Button(
 details_button.pack(pady=8)
 
 window.mainloop()
+"image.png"="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSIi_39PPyVX4eopzJdEqiougW0jbGZq5JdbTM-F-GazKpiEwaEjVUADwSEMJCFkNyUIAQf1pfavLYlBBbUXP0vokKi6yyNA3pX6jbKdxQ&s=10"
